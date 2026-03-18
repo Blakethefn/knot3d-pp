@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "knot3dpp",
+  "version": "0.1.0",
+  "dependencies": [
+    "eigen3",
+    "nlohmann-json",
+    "cli11"
+  ],
+  "features": {
+    "gui": {
+      "description": "Dependencies required to build the Qt/VTK workbench target.",
+      "dependencies": [
+        {
+          "name": "qtbase",
+          "platform": "!uwp"
+        },
+        "qtsvg",
+        {
+          "name": "vtk",
+          "features": [
+            "qt"
+          ]
+        }
+      ]
+    }
+  }
+}

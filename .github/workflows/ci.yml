@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  cli:
+    name: CLI Build And Test
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Bootstrap vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git "${RUNNER_TEMP}/vcpkg"
+          "${RUNNER_TEMP}/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+
+      - name: Configure CLI preset
+        env:
+          VCPKG_ROOT: ${{ runner.temp }}/vcpkg
+        run: >
+          cmake --preset cli-debug
+          -DCMAKE_TOOLCHAIN_FILE="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+          -DCMAKE_CXX_FLAGS="-Werror"
+
+      - name: Build CLI preset
+        run: cmake --build --preset build-cli-debug --parallel
+
+      - name: Run test suite
+        run: ctest --preset test-cli-debug
+
+  gui:
+    name: GUI Compile Check
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Bootstrap vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git "${RUNNER_TEMP}/vcpkg"
+          "${RUNNER_TEMP}/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+
+      - name: Configure GUI preset
+        env:
+          VCPKG_ROOT: ${{ runner.temp }}/vcpkg
+        run: >
+          cmake --preset gui-release
+          -DCMAKE_TOOLCHAIN_FILE="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+          -DCMAKE_CXX_FLAGS="-Werror"
+
+      - name: Build GUI target
+        run: cmake --build --preset build-gui-release --parallel --target knot3d_gui

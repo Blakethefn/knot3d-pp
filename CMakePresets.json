@@ -1,0 +1,81 @@
+{
+  "version": 4,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "KNOT3D_ENABLE_WARNINGS": "ON",
+        "KNOT3D_ENABLE_SANITIZERS": "OFF"
+      }
+    },
+    {
+      "name": "cli-debug",
+      "displayName": "CLI Debug",
+      "inherits": "base",
+      "cacheVariables": {
+        "BUILD_TESTING": "ON",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "KNOT3D_BUILD_GUI": "OFF"
+      }
+    },
+    {
+      "name": "cli-release",
+      "displayName": "CLI Release",
+      "inherits": "base",
+      "cacheVariables": {
+        "BUILD_TESTING": "ON",
+        "CMAKE_BUILD_TYPE": "Release",
+        "KNOT3D_BUILD_GUI": "OFF"
+      }
+    },
+    {
+      "name": "gui-release",
+      "displayName": "GUI Release",
+      "inherits": "base",
+      "cacheVariables": {
+        "BUILD_TESTING": "OFF",
+        "CMAKE_BUILD_TYPE": "Release",
+        "KNOT3D_BUILD_GUI": "ON",
+        "VCPKG_MANIFEST_FEATURES": "gui"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-cli-debug",
+      "configurePreset": "cli-debug"
+    },
+    {
+      "name": "build-cli-release",
+      "configurePreset": "cli-release"
+    },
+    {
+      "name": "build-gui-release",
+      "configurePreset": "gui-release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-cli-debug",
+      "configurePreset": "cli-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "test-cli-release",
+      "configurePreset": "cli-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "knot_id": "3_1",
+  "alexander_polynomial": "t**2 - t + 1",
+  "determinant": 3,
+  "signature": -2,
+  "seifert_circle_count": 2
+}

@@ -1,0 +1,8 @@
+{
+  "knot_id": "5_1",
+  "alexander_polynomial": "t**4 - t**3 + t**2 - t + 1",
+  "determinant": 5,
+  "signature": 4,
+  "seifert_circle_count": 2,
+  "note_substring": "mirrored chirality"
+}
